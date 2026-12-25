@@ -38,7 +38,7 @@
   --opsz-sm: 8;
 
   --header-h: 76px;
-  --gutter: clamp(20px, 5vw, 56px);
+  --gutter: clamp(20px, 5vw, 96px);
   --section-y: clamp(88px, 11vw, 168px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -83,6 +83,26 @@ html {
 
 html[data-theme='light'] {
   color-scheme: light;
+}
+
+/* Large monitors: grow the type and (rem-based) container with the screen,
+   rather than parking a laptop-sized column in the middle of it. */
+@media (min-width: 1700px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@media (min-width: 3000px) {
+  html {
+    font-size: 162.5%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -201,7 +221,7 @@ strong {
 /* --- Layout --- */
 .container {
   width: 100%;
-  max-width: 1320px;
+  max-width: 115rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -641,7 +661,7 @@ p {
 
 .hero-title {
   margin-top: clamp(18px, 2.4vw, 28px);
-  font-size: clamp(4.4rem, 8.6vw, 7.6rem);
+  font-size: clamp(4.4rem, min(8.6vw, 17vh), 9.5rem);
   font-variation-settings: 'opsz' var(--opsz-xl);
   line-height: 0.9;
   letter-spacing: -0.03em;
@@ -735,7 +755,7 @@ p {
   position: relative;
   aspect-ratio: 4 / 5;
   width: 100%;
-  max-height: calc(100svh - var(--header-h) - 96px);
+  max-height: max(380px, calc(100svh - var(--header-h) - 96px));
   margin-left: auto;
   overflow: hidden;
   background: var(--surface);
@@ -960,7 +980,7 @@ p {
 
 .work-media {
   position: relative;
-  height: clamp(300px, 36vw, 520px);
+  height: clamp(300px, 36vw, 40rem);
   overflow: hidden;
   background: var(--surface);
 }
@@ -1130,6 +1150,7 @@ p {
 .about-photo {
   position: relative;
   aspect-ratio: 4 / 5;
+  max-height: max(420px, calc(100svh - var(--header-h) - 120px));
   overflow: hidden;
   background: var(--surface);
 }
@@ -1465,7 +1486,7 @@ p {
 .footer-wordmark {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 12.5vw, 11rem);
+  font-size: clamp(3rem, 12.5vw, 15rem);
   font-weight: 500;
   font-variation-settings: 'opsz' var(--opsz-xl);
   line-height: 0.9;
@@ -1610,6 +1631,43 @@ p {
 /* ===================================================================
    RESPONSIVE
    =================================================================== */
+
+/* Short laptop screens: tighten the hero so it still fits above the fold */
+@media (min-width: 961px) and (max-height: 800px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: 28px;
+  }
+
+  .hero-title {
+    margin-top: 14px;
+    font-size: clamp(4rem, min(8vw, 14vh), 9.5rem);
+  }
+
+  .hero-roles {
+    margin-top: 18px;
+  }
+
+  .hero-lede {
+    margin-top: 16px;
+    max-width: 64ch;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    margin-top: 24px;
+  }
+
+  .hero-stats {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  .hero-stats dd {
+    font-size: 2.1rem;
+  }
+}
 @media (max-width: 1180px) {
   .brand-tag {
     display: none;
@@ -1724,6 +1782,15 @@ p {
     align-items: flex-start;
   }
 
+  .work-card,
+  .work-card--wide {
+    grid-column: span 3;
+  }
+
+  .work-media {
+    height: clamp(300px, 48vw, 460px);
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1798,6 +1865,21 @@ p {
 }
 
 @media (max-width: 560px) {
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+  }
+
+  .whatsapp-btn svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .to-top {
+    width: 40px;
+    height: 40px;
+  }
+
   .skills-grid,
   .facts,
   .footer-grid {

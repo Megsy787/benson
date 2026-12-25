@@ -183,7 +183,7 @@ export default function Projects() {
                       src={project.image}
                       alt={project.alt}
                       fill
-                      sizes="(max-width: 760px) 100vw, (max-width: 1320px) 66vw, 880px"
+                      sizes="(max-width: 760px) 100vw, 66vw"
                       style={{ objectPosition: project.position ?? 'center' }}
                     />
                   </div>
