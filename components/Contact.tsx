@@ -1,25 +1,27 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import Reveal from '@/components/Reveal'
+import { ArrowUpRight } from '@/components/Icons'
+
+type Status = 'idle' | 'loading' | 'success' | 'error'
+
+const emptyForm = { name: '', email: '', subject: '', message: '' }
+
+const statusMessage: Record<Status, string> = {
+  idle: '',
+  loading: '',
+  success: 'Message sent — thank you. I will get back to you shortly.',
+  error: 'That did not send. Please try again, or email me directly.',
+}
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  })
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
+  const [formData, setFormData] = useState(emptyForm)
+  const [status, setStatus] = useState<Status>('idle')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  const showNotification = (message: string, type: 'success' | 'error') => {
-    setNotification({ message, type })
-    setTimeout(() => setNotification(null), 3000)
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+    if (status === 'success' || status === 'error') setStatus('idle')
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -27,155 +29,149 @@ export default function Contact() {
     setStatus('loading')
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/bensonchome80@gmail.com", {
-        method: "POST",
-        headers: { 
+      const response = await fetch('https://formsubmit.co/ajax/bensonchome80@gmail.com', {
+        method: 'POST',
+        headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       })
 
-      if (response.ok) {
-        setStatus('success')
-        showNotification('Message sent successfully!', 'success')
-        setFormData({ name: '', email: '', subject: '', message: '' })
-      } else {
-        throw new Error('Failed to send')
-      }
+      if (!response.ok) throw new Error('Failed to send')
+
+      setFormData(emptyForm)
+      setStatus('success')
     } catch (error) {
       console.error(error)
       setStatus('error')
-      showNotification('Failed to send message. Please try again.', 'error')
     }
   }
 
+  const isLoading = status === 'loading'
+
   return (
-    <section id="contact" className="contact">
-      <div className="container">
-        <div className="section-header">
-          <div className="section-eyebrow">Contact</div>
-          <h2 className="section-title">Start a Project</h2>
-          <p className="section-subtitle">
-            Ready to bring your vision to life? Let&apos;s collaborate on something extraordinary.
+    <section id="contact" className="section">
+      <div className="container contact-grid">
+        <Reveal className="contact-copy">
+          <p className="eyebrow">Contact</p>
+          <h2 className="section-title">
+            Ready to bring your vision to life? <em>Let&apos;s create together.</em>
+          </h2>
+          <p>
+            Whether you need a cinematographer for your next production or a photographer for an
+            event, I am here to help.
           </p>
-        </div>
-        <div className="contact-content">
-          <motion.div 
-            className="contact-info"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h3>Let&apos;s Create Together</h3>
-            <p>Ready to bring your vision to life? Whether you need a cinematographer for your next production or a photographer for an event, I am here to help.</p>
-            <div className="contact-details">
-              <div className="contact-item">
-                <i className="fas fa-envelope"></i>
-                <span>bensonchome80@gmail.com</span>
-              </div>
-              <div className="contact-item">
-                <i className="fas fa-phone"></i>
-                <span>+254 713 806 508</span>
-              </div>
-              <div className="contact-item">
-                <i className="fas fa-map-marker-alt"></i>
-                <span>Nairobi, Kenya</span>
-              </div>
+
+          <dl className="contact-lines">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:bensonchome80@gmail.com">bensonchome80@gmail.com</a>
+              </dd>
             </div>
-            <div className="social-links">
-              <a href="https://www.linkedin.com/in/benson-chome-343a84373" className="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-linkedin"></i>
-              </a>
-              <a href="mailto:bensonchome80@gmail.com" className="social-icon" aria-label="Email">
-                <i className="fas fa-envelope"></i>
-              </a>
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a href="tel:+254713806508">+254 713 806 508</a>
+              </dd>
             </div>
-          </motion.div>
-          
-          <motion.form 
-            className="contact-form"
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="form-group">
-              <input 
-                type="text" 
-                name="name" 
-                placeholder="Your Name" 
-                required 
+            <div>
+              <dt>Location</dt>
+              <dd>Nairobi, Kenya</dd>
+            </div>
+          </dl>
+
+          <div className="socials">
+            <a
+              href="https://www.linkedin.com/in/benson-chome-343a84373"
+              className="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+              <ArrowUpRight />
+            </a>
+            <a
+              href="https://wa.me/qr/7MADDXZXMDE7J1"
+              className="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+              <ArrowUpRight />
+            </a>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="field">
+              <label htmlFor="contact-name">Your name</label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                required
+                autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
-                autoComplete="off"
               />
             </div>
-            <div className="form-group">
-              <input 
-                type="email" 
-                name="email" 
-                placeholder="Your Email" 
-                required 
+            <div className="field">
+              <label htmlFor="contact-email">Your email</label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
-                autoComplete="off"
               />
             </div>
-            <div className="form-group">
-              <input 
-                type="text" 
-                name="subject" 
-                placeholder="Subject" 
+            <div className="field">
+              <label htmlFor="contact-subject">
+                Subject <span>(optional)</span>
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                autoComplete="off"
                 value={formData.subject}
                 onChange={handleChange}
-                autoComplete="off"
               />
             </div>
-            <div className="form-group">
-              <textarea 
-                name="message" 
-                placeholder="Your Message" 
-                required 
+            <div className="field">
+              <label htmlFor="contact-message">Your message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
                 value={formData.message}
                 onChange={handleChange}
-                autoComplete="off"
               ></textarea>
             </div>
-            <button type="submit" className={`btn btn-primary ${status === 'loading' ? 'loading' : ''}`} disabled={status === 'loading'}>
-              <span className="btn-text">
-                {status === 'loading' ? 'Sending...' : 'Send Message'}
-              </span>
-              {status === 'loading' && (
-                <span className="loading-spinner">
-                  <i className="fas fa-spinner fa-spin"></i>
-                </span>
-              )}
-            </button>
-          </motion.form>
-        </div>
-      </div>
 
-      <AnimatePresence>
-        {notification && (
-          <motion.div 
-            className={`notification ${notification.type}`}
-            initial={{ opacity: 0, y: 20, x: 0 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            style={{ 
-              background: notification.type === 'success' ? 'var(--success-color)' : 'var(--danger-color)',
-              position: 'fixed',
-              top: '100px',
-              right: '20px'
-            }}
-          >
-            {notification.message}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="form-foot">
+              <button type="submit" className="btn btn-primary" disabled={isLoading}>
+                {isLoading ? 'Sending…' : 'Send message'}
+                {!isLoading && <ArrowUpRight />}
+              </button>
+              <p
+                className={`form-status${status === 'success' ? ' is-success' : ''}${
+                  status === 'error' ? ' is-error' : ''
+                }`}
+                role="status"
+                aria-live="polite"
+              >
+                {statusMessage[status]}
+              </p>
+            </div>
+          </form>
+        </Reveal>
+      </div>
     </section>
   )
 }

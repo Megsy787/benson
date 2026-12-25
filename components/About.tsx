@@ -1,57 +1,58 @@
-'use client'
+import Image from 'next/image'
+import Reveal from '@/components/Reveal'
+import { ArrowDown } from '@/components/Icons'
 
-import { motion } from 'framer-motion'
-
-const skillCategories = [
+const skillGroups = [
   {
     title: 'Cinematography & Camera',
-    icon: 'fa-video',
     skills: [
-      { name: 'Camera Operation', icon: 'fa-camera' },
-      { name: 'Focus Pulling', icon: 'fa-crosshairs' },
-      { name: 'Lighting Design', icon: 'fa-lightbulb' },
-      { name: 'Gimbal', icon: 'fa-vr-cardboard' },
-      { name: 'Composition', icon: 'fa-images' },
-      { name: 'Visual Aesthetics', icon: 'fa-eye' },
-    ]
+      'Camera Operation',
+      'Focus Pulling',
+      'Lighting Design',
+      'Gimbal',
+      'Composition',
+      'Visual Aesthetics',
+    ],
   },
   {
     title: 'Post-Production',
-    icon: 'fa-film',
-    skills: [
-      { name: 'Video Editing', icon: 'fa-cut' },
-      { name: 'Adobe Premiere Pro', icon: 'fa-layer-group' },
-      { name: 'Color Grading', icon: 'fa-palette' },
-    ]
+    skills: ['Video Editing', 'Adobe Premiere Pro', 'Color Grading'],
   },
   {
     title: 'Direction & Live',
-    icon: 'fa-broadcast-tower',
     skills: [
-      { name: 'Creative Directing', icon: 'fa-bullhorn' },
-      { name: 'Live Streaming', icon: 'fa-wifi' },
-      { name: 'Video Switching', icon: 'fa-sliders-h' },
-      { name: 'Crew Leadership', icon: 'fa-users' },
-      { name: 'Production Planning', icon: 'fa-calendar-alt' },
-    ]
-  }
+      'Creative Directing',
+      'Live Streaming',
+      'Video Switching',
+      'Crew Leadership',
+      'Production Planning',
+    ],
+  },
 ]
 
 export default function About() {
   return (
-    <section id="about" className="about-skills">
+    <section id="about" className="section">
       <div className="container">
-        <div className="split-layout">
-          {/* Left Column: Creative Vision */}
-          <motion.div
-            className="vision-column"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="section-eyebrow">About Me</div>
-            <h2 className="section-title" style={{ textAlign: 'left' }}>Creative Vision</h2>
+        <div className="about-grid">
+          <Reveal as="figure" className="about-figure">
+            <div className="about-photo">
+              <Image
+                src="/static/ben3.jpeg"
+                alt="Benson Chome Makau looking through the viewfinder of a broadcast camera on a parade ground"
+                fill
+                sizes="(max-width: 960px) 100vw, 40vw"
+              />
+            </div>
+            <figcaption>On location — Manyani, Kenya</figcaption>
+          </Reveal>
+
+          <Reveal className="about-copy">
+            <p className="eyebrow">About</p>
+            <h2 className="section-title">
+              Every frame, a blend of storytelling and <em>technical excellence.</em>
+            </h2>
+
             <div className="about-text">
               <p>
                 I am a dedicated visual professional with a passion for{' '}
@@ -60,80 +61,66 @@ export default function About() {
                 specialized VIP camera operations for high-profile events in Manyani.
               </p>
               <p>
-                Every frame I capture is a blend of storytelling and technical excellence. Whether
-                I am directing a live stream, producing a cinematic project, or capturing the
-                perfect still, my focus is on delivering a narrative that resonates. I thrive on
-                the challenge of high-pressure environments, ensuring every production is seamless
-                and visually stunning.
+                Whether I am directing a live stream, producing a cinematic project, or capturing
+                the perfect still, my focus is on delivering a narrative that resonates. I thrive
+                on the challenge of high-pressure environments, ensuring every production is
+                seamless and visually stunning.
               </p>
+            </div>
 
-              <div className="about-details">
-                <div className="detail-item">
-                  <i className="fas fa-user"></i>
-                  <span><strong>Name:</strong> Benson Chome Makau</span>
-                </div>
-                <div className="detail-item">
-                  <i className="fas fa-envelope"></i>
-                  <span><strong>Email:</strong> bensonchome80@gmail.com</span>
-                </div>
-                <div className="detail-item">
-                  <i className="fas fa-phone"></i>
-                  <span><strong>Phone:</strong> +254 713 806 508</span>
-                </div>
-                <div className="detail-item">
-                  <i className="fas fa-map-marker-alt"></i>
-                  <span><strong>Location:</strong> Nairobi, Kenya</span>
-                </div>
+            <dl className="facts">
+              <div>
+                <dt>Name</dt>
+                <dd>Benson Chome Makau</dd>
               </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>Nairobi, Kenya</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:bensonchome80@gmail.com">bensonchome80@gmail.com</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <a href="tel:+254713806508">+254 713 806 508</a>
+                </dd>
+              </div>
+            </dl>
 
-              <a
-                href="/static/Benson_Chome_CV.pdf"
-                className="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="fas fa-download"></i>
-                Download CV
-              </a>
-            </div>
-          </motion.div>
+            <a
+              href="/static/Benson_Chome_CV.pdf"
+              className="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download CV
+              <ArrowDown className="icon-down" />
+            </a>
+          </Reveal>
+        </div>
 
-          {/* Right Column: Technical Expertise */}
-          <motion.div
-            className="skills-column"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="section-eyebrow">Skills</div>
-            <h2 className="section-title" style={{ textAlign: 'left' }}>Technical Expertise</h2>
-            <div className="skills-container">
-              {skillCategories.map((category, idx) => (
-                <motion.div
-                  key={category.title}
-                  className="skill-category"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.1 }}
-                >
-                  <h3>
-                    <i className={`fas ${category.icon}`}></i>
-                    {category.title}
-                  </h3>
-                  <div className="skills-grid">
-                    {category.skills.map((skill) => (
-                      <div key={skill.name} className="skill-badge">
-                        <i className={`fas ${skill.icon}`}></i>
-                        {skill.name}
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+        <div className="skills">
+          <Reveal>
+            <p className="eyebrow">Skills</p>
+            <h3 className="skills-title">Technical expertise</h3>
+          </Reveal>
+
+          <div className="skills-grid">
+            {skillGroups.map((group, i) => (
+              <Reveal key={group.title} className="skill-group" delay={i * 0.08}>
+                <h4>{group.title}</h4>
+                <ul>
+                  {group.skills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

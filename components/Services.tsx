@@ -1,11 +1,9 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import Reveal from '@/components/Reveal'
+import { ArrowUpRight } from '@/components/Icons'
 
 const services = [
   {
     id: 1,
-    icon: 'fa-video',
     title: 'Cinematography',
     description:
       'Professional camera operation for films, commercials, music videos, and events. Every shot is crafted with purpose — precise framing, depth, and light to tell your story beautifully.',
@@ -13,7 +11,6 @@ const services = [
   },
   {
     id: 2,
-    icon: 'fa-camera',
     title: 'Photography',
     description:
       'High-resolution still photography for events, portraits, and corporate sessions. I capture authentic moments with a keen eye for composition and visual storytelling.',
@@ -21,7 +18,6 @@ const services = [
   },
   {
     id: 3,
-    icon: 'fa-satellite-dish',
     title: 'Live Broadcast & Streaming',
     description:
       'End-to-end live production management for events, church services, award shows, and conferences — multi-camera setups with seamless video switching and real-time streaming.',
@@ -29,7 +25,6 @@ const services = [
   },
   {
     id: 4,
-    icon: 'fa-bullhorn',
     title: 'Creative Direction',
     description:
       'Guiding productions from concept to final frame. I work with clients to develop a cohesive visual language — managing teams, timelines, and creative output under pressure.',
@@ -37,7 +32,6 @@ const services = [
   },
   {
     id: 5,
-    icon: 'fa-film',
     title: 'Video Editing & Post-Production',
     description:
       'Polished, story-driven edits using Adobe Premiere Pro. From rough cut to final delivery — pacing, color grading, and audio sync handled with precision and style.',
@@ -45,7 +39,6 @@ const services = [
   },
   {
     id: 6,
-    icon: 'fa-layer-group',
     title: 'Event Coverage',
     description:
       'Full-day coverage for graduations, award ceremonies, corporate events, and celebrations. Comprehensive photo and video packages tailored to the scale of your event.',
@@ -55,57 +48,39 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="services">
+    <section id="services" className="section section--alt">
       <div className="container">
-        <div className="section-header">
-          <div className="section-eyebrow">What I Offer</div>
-          <h2 className="section-title">My Services</h2>
-          <p className="section-subtitle">
-            From behind the lens to behind the scenes — I bring creative and technical expertise
-            to every production, big or small.
+        <Reveal className="section-head section-head--split">
+          <p className="eyebrow">Services</p>
+          <h2 className="section-title">
+            From behind the lens to <em>behind the scenes.</em>
+          </h2>
+          <p className="section-lede">
+            I bring creative and technical expertise to every production, big or small.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="services-grid">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.id}
-              className="service-card"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-            >
-              <div className="service-icon">
-                <i className={`fas ${service.icon}`}></i>
-              </div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-description">{service.description}</p>
-              <ul className="service-features">
-                {service.features.map((f) => (
-                  <li key={f}>
-                    <i className="fas fa-check"></i>
-                    {f}
-                  </li>
+        <ul className="service-list">
+          {services.map((service) => (
+            <Reveal as="li" key={service.id} className="service-row">
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <ul className="service-features" aria-label={`${service.title} includes`}>
+                {service.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
                 ))}
               </ul>
-            </motion.div>
+            </Reveal>
           ))}
-        </div>
+        </ul>
 
-        <motion.div
-          className="services-cta"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
+        <Reveal className="services-cta">
           <p>Have a project in mind?</p>
           <a href="#contact" className="btn btn-primary">
-            <i className="fas fa-paper-plane"></i>
-            Let&apos;s Talk
+            Let&apos;s talk
+            <ArrowUpRight />
           </a>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   )

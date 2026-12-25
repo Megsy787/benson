@@ -1,103 +1,124 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { useTheme } from 'next-themes'
+import { useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
+import ThemeSwitch from '@/components/ThemeSwitch'
+import { ArrowUpRight } from '@/components/Icons'
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Services', href: '#services' },
-  { name: 'Portfolio', href: '#projects' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Work', id: 'projects' },
+  { name: 'Services', id: 'services' },
+  { name: 'About', id: 'about' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Contact', id: 'contact' },
 ]
 
 export default function Navbar() {
-  const [mounted, setMounted] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
-  const { theme, setTheme } = useTheme()
+  const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    setMounted(true)
+    const update = () => {
+      setIsScrolled(window.scrollY > 24)
 
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40)
-
-      const sections = ['home', 'about', 'services', 'projects', 'experience', 'contact']
-      for (const section of [...sections].reverse()) {
-        const element = document.getElementById(section)
-        if (element && element.getBoundingClientRect().top <= 140) {
-          setActiveSection(section)
-          break
-        }
+      // The active section is the last one whose top has passed the upper third of the screen.
+      const line = window.innerHeight * 0.35
+      let current = ''
+      for (const { id } of navLinks) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) current = id
       }
+      setActiveSection(current)
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    const frame = requestAnimationFrame(update)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
 
-  if (!mounted) return null
+  useEffect(() => {
+    if (!isMenuOpen) return
 
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark')
-  }
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false)
+    }
+    const desktop = window.matchMedia('(min-width: 961px)')
+    const onBreakpoint = () => {
+      if (desktop.matches) setIsMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    desktop.addEventListener('change', onBreakpoint)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+      desktop.removeEventListener('change', onBreakpoint)
+    }
+  }, [isMenuOpen])
 
-  const toggleMenu = () => {
-    const next = !isMenuOpen
-    setIsMenuOpen(next)
-    document.body.style.overflow = next ? 'hidden' : ''
-  }
+  const closeMenu = () => setIsMenuOpen(false)
 
-  const handleLinkClick = () => {
-    setIsMenuOpen(false)
-    document.body.style.overflow = ''
-  }
+  const headerClass = ['site-header', isScrolled && 'is-scrolled', isMenuOpen && 'is-open']
+    .filter(Boolean)
+    .join(' ')
 
   return (
-    <header className={isScrolled ? 'scrolled' : ''}>
-      <div className="container">
-        <nav>
-          {/* Brand */}
-          <a href="#home" className="nav-brand" onClick={handleLinkClick}>
-            BigBen<span> Productions</span>
-          </a>
+    <header className={headerClass}>
+      <div className="container header-inner">
+        <a href="#home" className="brand" onClick={closeMenu} aria-label="Benson Chome — home">
+          <span className="brand-name">Benson Chome</span>
+          <span className="brand-tag">Cinematographer</span>
+        </a>
 
-          {/* Nav Links */}
-          <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  className={activeSection === link.href.substring(1) ? 'active' : ''}
-                  onClick={handleLinkClick}
+        <nav id="primary-nav" className="primary-nav" aria-label="Primary">
+          <ul>
+            {navLinks.map((link, i) => (
+              <li key={link.id} style={{ '--i': i } as CSSProperties}>
+                <a
+                  href={`#${link.id}`}
+                  className={activeSection === link.id ? 'is-active' : undefined}
+                  aria-current={activeSection === link.id ? 'location' : undefined}
+                  onClick={closeMenu}
                 >
                   {link.name}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
 
-          {/* Actions */}
-          <div className="nav-actions">
-            <div className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme" role="button" tabIndex={0}>
-              <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
-            </div>
-            <div
-              className={`hamburger ${isMenuOpen ? 'active' : ''}`}
-              onClick={toggleMenu}
-              aria-label="Toggle menu"
-              role="button"
-              tabIndex={0}
-            >
-              <div className="line"></div>
-              <div className="line"></div>
-              <div className="line"></div>
-            </div>
+          {/* Only shown inside the mobile menu */}
+          <div className="nav-extra">
+            <ThemeSwitch />
+            <a href="#contact" className="btn btn-primary btn-sm" onClick={closeMenu}>
+              Start a project
+              <ArrowUpRight />
+            </a>
           </div>
         </nav>
+
+        <div className="header-actions">
+          <ThemeSwitch />
+          <a href="#contact" className="btn btn-ghost btn-sm">
+            Start a project
+          </a>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="primary-nav"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </header>
   )

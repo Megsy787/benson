@@ -1,119 +1,95 @@
-'use client'
-
-import { useState, useEffect } from 'react'
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import Timecode from '@/components/Timecode'
+import { ArrowUpRight } from '@/components/Icons'
 
-const roles = ["Cinematographer", "Visual Storyteller", "Creative Director", "Video Editor"]
+const roles = ['Cinematographer', 'Visual Storyteller', 'Creative Director']
+
+const stats = [
+  { value: '3', label: 'Years active' },
+  { value: '20', label: 'Productions' },
+  { value: '6', label: 'Live events' },
+]
+
+const step = (i: number) => ({ '--i': i }) as CSSProperties
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0)
-  const [charIndex, setCharIndex] = useState(0)
-  const [isDeleting, setIsDeleting] = useState(false)
-  const [typingSpeed, setTypingSpeed] = useState(100)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const currentRole = roles[roleIndex]
-
-      if (isDeleting) {
-        setCharIndex(prev => prev - 1)
-        setTypingSpeed(50)
-      } else {
-        setCharIndex(prev => prev + 1)
-        setTypingSpeed(100)
-      }
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        setIsDeleting(true)
-        setTypingSpeed(2200)
-      } else if (isDeleting && charIndex === 0) {
-        setIsDeleting(false)
-        setRoleIndex(prev => (prev + 1) % roles.length)
-        setTypingSpeed(500)
-      }
-    }, typingSpeed)
-
-    return () => clearTimeout(timer)
-  }, [charIndex, isDeleting, roleIndex, typingSpeed])
-
   return (
     <section id="home" className="hero">
-      <div className="container">
-        {/* Text Content */}
-        <motion.div
-          className="hero-content"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          <div className="hero-eyebrow">
-            Available for Projects
-          </div>
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="status enter" style={step(0)}>
+            <span className="status-dot" aria-hidden></span>
+            Available for projects — Nairobi, Kenya
+          </p>
 
-          <h1 className="hero-title">
-            Hi, I&apos;m{' '}
+          <h1 className="hero-title enter" style={step(1)}>
+            <span>Benson</span>
             <span>
-              {roles[roleIndex].substring(0, charIndex)}
-              <span style={{ opacity: 0.7, animation: 'pulse 1s infinite' }}>|</span>
+              <em>Chome</em>
             </span>
           </h1>
 
-          <h2 className="hero-subtitle">
-            <strong>Benson Chome Makau</strong>
-          </h2>
+          <ul className="hero-roles enter" style={step(2)}>
+            {roles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
 
-          <p className="hero-description">
-            Transforming ideas into captivating visual narratives. From multi-camera live broadcasts
-            to intimate cinematic portraits — I combine technical precision with creative vision to
-            deliver high-impact productions.
+          <p className="hero-lede enter" style={step(3)}>
+            Transforming ideas into captivating visual narratives. From multi-camera live
+            broadcasts to intimate cinematic portraits, I combine technical precision with
+            creative vision to deliver high-impact productions.
           </p>
 
-          <div className="hero-buttons">
+          <div className="hero-cta enter" style={step(4)}>
             <a href="#projects" className="btn btn-primary">
-              <i className="fas fa-play"></i>
-              View My Work
+              View my work
+              <ArrowUpRight />
             </a>
-            <a href="#contact" className="btn btn-secondary">
-              Get In Touch
+            <a href="#contact" className="text-link">
+              Get in touch
+              <ArrowUpRight />
             </a>
           </div>
 
-          {/* Stats */}
-          <div className="hero-stats">
-            <div className="stat-item">
-              <div className="stat-number"><span>3+</span></div>
-              <div className="stat-label">Years Active</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-number"><span>20+</span></div>
-              <div className="stat-label">Productions</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-number"><span>6+</span></div>
-              <div className="stat-label">Live Events</div>
-            </div>
-          </div>
-        </motion.div>
+          <dl className="hero-stats enter" style={step(5)}>
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>
+                  {stat.value}
+                  <sup>+</sup>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
-        {/* Hero Image */}
-        <motion.div
-          className="hero-image"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          <div className="image-wrapper">
-            <Image
-              src="/static/profileimage.jpeg"
-              alt="Benson Chome Makau — Cinematographer"
-              width={450}
-              height={600}
-              priority
-              style={{ objectFit: 'contain', width: '100%', height: 'auto', display: 'block' }}
-            />
+        <figure className="viewfinder">
+          <Image
+            src="/static/ben4.jpeg"
+            alt="Portrait of Benson Chome"
+            fill
+            preload
+            sizes="(max-width: 960px) 100vw, 40vw"
+          />
+          <div className="vf-hud" aria-hidden>
+            <span className="frame-lines"></span>
+            <div className="vf-row vf-row--top">
+              <span className="vf-rec">
+                <i></i>
+                REC <Timecode />
+              </span>
+              <span>25 FPS</span>
+            </div>
+            <span className="vf-cross"></span>
+            <div className="vf-row vf-row--bottom">
+              <span>Benson Chome</span>
+              <span className="vf-wb"></span>
+            </div>
           </div>
-        </motion.div>
+        </figure>
       </div>
     </section>
   )
